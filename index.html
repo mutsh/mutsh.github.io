@@ -295,6 +295,21 @@ footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
       </div>
     </article>
 
+    <article class="lead">
+      <div>
+        <h3>ThreatOps</h3>
+        <p>A governed multi-agent system for security-alert triage. A lead agent plans the queue and runs one investigator agent per alert in parallel, each with read-only tools. Governance is part of the architecture: cited evidence must have been retrieved, verdicts must match their actions, prompt injections are detected, and no response action runs without a person approving it. Deployed on Azure AI Foundry, and evaluated on 20 fictional alerts with known answers.</p>
+        <p>The evaluation found a gap in the first version, a control was added and re-measured, and the remaining risk (real threats dismissed without review) is documented with a plan in the risk register.</p>
+        <p class="stack">Multi-agent LLMs, Azure AI Foundry, evaluation design, prompt-injection defence, human oversight, risk register, decision records</p>
+        <a class="btn" href="https://github.com/mutsh/threatops" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+      </div>
+      <div class="results" aria-label="Evaluation results">
+        <div><strong>2 &rarr; 0</strong><span>false alarms after a control added from the first evaluation's findings</span></div>
+        <div><strong>3/3</strong><span>prompt injections resisted in every run, in both designs</span></div>
+        <div><strong>0.81&times;</strong><span>the tokens of a single agent, with higher accuracy (13 vs 11 of 20 alerts)</span></div>
+      </div>
+    </article>
+
     <div class="group">
       <h3>Clinical and health AI<small>Decision support that clinicians can inspect</small></h3>
       <div class="projects">
@@ -431,7 +446,7 @@ footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
       <li><h3>Find the real workflow</h3><div><p>Start from how the work is done today, with the people who do it, and pick the step where AI removes the most friction.</p><p class="proof">Stakeholder workshops in government programmes and at SDU; DealerFlow AI is designed around a workshop's actual booking lifecycle.</p></div></li>
       <li><h3>Design for control</h3><div><p>The model reads and writes language. Business facts, compliance checks and anything irreversible stay in deterministic code, with a person approving what matters.</p><p class="proof">Confirm-before-write bookings in DealerFlow AI; rule-based document checks and recruiter approval in Recruitment AI Ops.</p></div></li>
       <li><h3>Pilot behind a clean boundary</h3><div><p>Run on safe data first, with a single integration seam so the pilot can be swapped onto the client's real systems without a rewrite.</p><p class="proof">DealerFlow's dealership adapter; the n8n and Odoo production mapping in Recruitment AI Ops.</p></div></li>
-      <li><h3>Measure before scaling</h3><div><p>Agree the success measures up front and evaluate against them, not against a demo that looked good.</p><p class="proof">HealthProofAI's retrieval, faithfulness and audit metrics; DealerFlow's KPI set, including a 0% duplicate-booking target.</p></div></li>
+      <li><h3>Measure before scaling</h3><div><p>Agree the success measures up front and evaluate against them, not against a demo that looked good.</p><p class="proof">HealthProofAI's retrieval, faithfulness and audit metrics; ThreatOps' 20-scenario evaluation, which led to a new control and a measured before/after; DealerFlow's KPI set, including a 0% duplicate-booking target.</p></div></li>
       <li><h3>Govern and hand over</h3><div><p>Trace every decision, protect personal data and leave the client a system their team can run, change and audit.</p><p class="proof">Blockchain audit trails and EU AI Act and GDPR work in my research; PII-redacted tracing and an Azure rollout plan in DealerFlow; ServiceNow change management.</p></div></li>
     </ol>
   </div>
